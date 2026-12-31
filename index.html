@@ -77,7 +77,7 @@
 }
 </script>
 <style>
-/* Layout: one centred column on an 8px rhythm; header, hero, services, about, contact, footer, separated by hairlines */
+/* Layout: one centred column on an 8px rhythm; header, hero, services, contact, footer, separated by hairlines */
 :root {
   --bg: #ffffff;
   --ink: #1d1d1f;
@@ -85,14 +85,13 @@
   --line: #e8e8ea;
   --red: #c8201e;
   --red-fill: #c8201e;
-  --soft: #f6f6f7;
   --f: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif;
   --s1: 8px; --s2: 16px; --s3: 24px; --s4: 40px; --s5: 64px; --s6: 104px;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #121214; --ink: #f2f2f3; --muted: #a0a0a6; --line: #2a2a2e; --red: #e64545; --red-fill: #cc2b2b; --soft: #1b1b1e; color-scheme: dark } }
+  --bg: #121214; --ink: #f2f2f3; --muted: #a0a0a6; --line: #2a2a2e; --red: #e64545; --red-fill: #cc2b2b; color-scheme: dark } }
 :root[data-theme="dark"] {
-  --bg: #121214; --ink: #f2f2f3; --muted: #a0a0a6; --line: #2a2a2e; --red: #e64545; --red-fill: #cc2b2b; --soft: #1b1b1e; color-scheme: dark }
+  --bg: #121214; --ink: #f2f2f3; --muted: #a0a0a6; --line: #2a2a2e; --red: #e64545; --red-fill: #cc2b2b; color-scheme: dark }
 
 * { box-sizing: border-box }
 html { scroll-behavior: smooth }
@@ -140,25 +139,21 @@ header nav a:hover { color: var(--ink) }
 
 /* Hero */
 .hero { padding-block: var(--s5) var(--s6) }
-.hero .label { margin-bottom: var(--s2) }
-.hero h1 { font-size: clamp(2.3rem, 6vw, 3.75rem); line-height: 1.08; max-width: 15em }
-.hero h1 span { color: var(--red) }
+.hero h1 { font-size: clamp(2.3rem, 5.2vw, 3.25rem); line-height: 1.1 }
+@media (min-width: 900px) { .hero h1 span { display: block } }
 .hero .lead { margin-top: var(--s3); font-size: 1.15rem; color: var(--muted); max-width: 34em }
 .hero .ctas { margin-top: var(--s4) }
+.when, .note { text-wrap: balance }
 .hero .when { margin-top: var(--s2); font-size: .9rem; color: var(--muted); font-variant-numeric: tabular-nums }
 
 section { padding-block: var(--s5) var(--s6); border-top: 1px solid var(--line) }
-.head { display: grid; gap: var(--s1); margin-bottom: var(--s4) }
-.head h2 { font-size: clamp(1.6rem, 3.4vw, 2.1rem); line-height: 1.15 }
+section h2 { margin-bottom: var(--s4); font-size: clamp(1.6rem, 3.4vw, 2.1rem); line-height: 1.15 }
 
 /* Services */
 .svc { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4) var(--s5) }
-.svc li { display: grid; gap: 6px; min-width: 0; padding-left: 20px; position: relative }
-.svc li::before { content: ""; position: absolute; left: 0; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--red) }
+.svc li { display: grid; align-content: start; gap: 6px; min-width: 0 }
 .svc h3 { font-size: 1.08rem; font-weight: 500; line-height: 1.35 }
 .svc p { color: var(--muted); font-size: .97rem }
-.area { margin-top: var(--s5); padding-top: var(--s3); border-top: 1px solid var(--line); color: var(--muted); font-size: .97rem }
-.area strong { color: var(--ink); font-weight: 500 }
 @media (max-width: 660px) { .svc { grid-template-columns: 1fr; gap: var(--s3) } }
 
 /* Contact */
@@ -167,13 +162,12 @@ section { padding-block: var(--s5) var(--s6); border-top: 1px solid var(--line) 
 .ways li { display: grid; gap: 4px }
 .ways .val { display: inline-flex; align-items: center; min-height: 44px; margin-block: -4px; font-size: 1.4rem; font-weight: 500; letter-spacing: -.01em; text-decoration: none; overflow-wrap: anywhere; justify-self: start }
 .ways .val.small { font-size: 1.05rem; margin-block: -8px }
-.ways a.val:hover { color: var(--red) }
+.ways a.val:hover { text-decoration: underline; text-underline-offset: 4px }
 .ways .note { font-size: .88rem; color: var(--muted) }
 .visit { display: grid; gap: var(--s3); align-content: start }
 .grp { display: grid; gap: 4px }
 .visit address { font-style: normal; font-size: 1.05rem; line-height: 1.5; padding-top: 4px }
-.visit .map { display: inline-flex; align-items: center; min-height: 44px; margin-block: -8px; color: var(--red); font-weight: 500; text-decoration: none; justify-self: start }
-.visit .ctas { margin-top: var(--s1) }
+.visit .map { display: inline-flex; align-items: center; min-height: 44px; margin-block: -8px; font-weight: 500; text-underline-offset: 4px; justify-self: start }
 .hours { margin: 4px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 6px var(--s3); font-size: .95rem; font-variant-numeric: tabular-nums }
 .hours dt { color: var(--muted) }
 .hours dd { margin: 0 }
@@ -235,9 +229,8 @@ footer a:hover { color: var(--ink) }
 <main id="inicio">
   <div class="hero">
     <div class="wrap">
-      <p class="label">Pichelaria · Canalizador</p>
-      <h1>Canalização, aquecimento e águas quentes <span>em Guimarães.</span></h1>
-      <p class="lead">Somos uma pichelaria em Brito. Fazemos a canalização completa da sua casa, em obra nova ou remodelação, e instalamos aquecimento central, painéis solares e bombas de água.</p>
+      <h1><span>Canalização e aquecimento </span><span>para casas novas e remodelações, </span><span>do início ao fim.</span></h1>
+      <p class="lead">Canalizador em Guimarães, Famalicão e arredores, incluindo Braga.</p>
       <div class="ctas">
         <a class="btn primary" href="tel:+351253571516"><svg><use href="#i-phone"/></svg>Ligar 253 571 516</a>
         <a class="btn" href="https://wa.me/351965096313" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a>
@@ -248,32 +241,25 @@ footer a:hover { color: var(--ink) }
 
   <section id="servicos">
     <div class="wrap">
-      <div class="head">
-        <p class="label">Serviços de pichelaria</p>
-        <h2>O que fazemos</h2>
-      </div>
+      <h2>Serviços de pichelaria</h2>
       <ul class="svc">
-        <li><h3>Canalização completa de habitações</h3><p>Redes de água e esgotos em obra nova ou remodelação, do projeto até à casa pronta a habitar.</p></li>
-        <li><h3>Aquecimento central</h3><p>Instalação e manutenção de caldeiras, radiadores e piso radiante.</p></li>
-        <li><h3>Solar térmico</h3><p>Painéis solares para aquecimento de águas, com depósito e ligação à instalação existente.</p></li>
-        <li><h3>Bombas submersíveis</h3><p>Bombas para poços e furos, grupos de pressão e sistemas de rega.</p></li>
-        <li><h3>Reparações e fugas de água</h3><p>Fugas, torneiras, autoclismos e desentupimentos.</p></li>
-        <li><h3>Casas de banho e águas quentes</h3><p>Sanitários, bases de duche, esquentadores e termoacumuladores.</p></li>
+        <li><h3>Canalização completa de habitações</h3><p>Água e esgotos, em obra nova ou remodelação.</p></li>
+        <li><h3>Aquecimento central</h3><p>Caldeiras, radiadores e piso radiante.</p></li>
+        <li><h3>Solar térmico</h3><p>Painéis para águas quentes, com depósito.</p></li>
+        <li><h3>Bombas submersíveis</h3><p>Poços, furos, grupos de pressão e rega.</p></li>
+        <li><h3>Reparações e fugas de água</h3><p>Torneiras, autoclismos e desentupimentos.</p></li>
+        <li><h3>Casas de banho e águas quentes</h3><p>Sanitários, duches, esquentadores e termoacumuladores.</p></li>
       </ul>
-      <p class="area"><strong>Zona de trabalho:</strong> Guimarães, Famalicão e arredores, incluindo Braga.</p>
     </div>
   </section>
 
   <section id="contactos">
     <div class="wrap">
-      <div class="head">
-        <p class="label">Contactos</p>
-        <h2>Ligue ou envie mensagem</h2>
-      </div>
+      <h2>Contactos</h2>
       <div class="contact">
         <ul class="ways">
           <li><span class="label">Telefone</span><a class="val" href="tel:+351253571516">253 571 516</a><span class="note">Chamada para a rede fixa nacional.</span></li>
-          <li><span class="label">WhatsApp / telemóvel</span><a class="val" href="https://wa.me/351965096313" rel="noopener">965 096 313</a><span class="note">Chamada para a rede móvel nacional. Pode enviar fotos do problema.</span></li>
+          <li><span class="label">WhatsApp / telemóvel</span><a class="val" href="https://wa.me/351965096313" rel="noopener">965 096 313</a><span class="note">Chamada para a rede móvel nacional. Pode enviar fotos.</span></li>
           <li><span class="label">Email</span><a class="val small" href="mailto:pichelariadebrito@hotmail.com">pichelariadebrito@hotmail.com</a></li>
         </ul>
         <div class="visit">
@@ -284,9 +270,6 @@ footer a:hover { color: var(--ink) }
           <dl class="hours">
             <dt>Segunda a sexta</dt><dd>8h–12h · 13h–17h</dd>
           </dl></div>
-          <div class="ctas">
-            <a class="btn primary" href="https://wa.me/351965096313" rel="noopener">Pedir orçamento</a>
-          </div>
         </div>
       </div>
     </div>
